@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"></head><body><title>Nice Jiu Jitsu — Jiu Jitsu Brésilien & Grappling à Nice</title>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Nice Jiu Jitsu — Jiu Jitsu Brésilien & Grappling à Nice</title></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -34,7 +34,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .stage{height:100%;min-height:0;display:flex;align-items:center;justify-content:center;perspective:1100px}
 .frame{position:relative;height:100%;max-height:780px;aspect-ratio:9/16;border-radius:26px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(243,238,228,.12);transform-style:preserve-3d;transition:transform .3s ease-out;will-change:transform;background:#000}
 .frame video{width:100%;height:100%;object-fit:cover;display:block}
-.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(11,11,12,.75))}
+.motion{position:absolute;top:12px;right:12px;z-index:6;border:1px solid rgba(243,238,228,.5);border-radius:999px;background:rgba(11,11,12,.76);color:#fff;font:600 12px Poppins,sans-serif;min-height:44px;padding:0 12px;cursor:pointer}.motion:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.motion-paused .marq div{animation-play-state:paused}.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(11,11,12,.75))}
 .tag{position:absolute;left:16px;bottom:14px;z-index:2;font-size:12px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
 .tag i{width:8px;height:8px;border-radius:50%;background:#e3262f;box-shadow:0 0 0 0 rgba(227,38,47,.7);animation:live 1.8s infinite}
 @keyframes live{70%{box-shadow:0 0 0 9px rgba(227,38,47,0)}100%{box-shadow:0 0 0 0 rgba(227,38,47,0)}}
@@ -85,7 +85,7 @@ h1 span{animation:draw 1.1s cubic-bezier(.2,.7,.2,1) both}h1 span+span{animation
    <h1 aria-label="Jiu Jitsu Brésilien et Grappling à Nice"><span>JIU JITSU BRÉSILIEN</span><span class="r">&amp; GRAPPLING</span><span>À NICE</span></h1>
    <p>Apprenez à vous défendre, gagnez en confiance et en forme, à votre rythme.</p>
    <div class="cta">
-    <a class="btn" target="_top" href="https://www.nicejiujitsu.fr/page/4082224-">Réserver mon essai gratuit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn" target="_top" href="https://www.nicejiujitsu.fr/page/4082224-cours-d-essai-gratuit">Réserver mon essai gratuit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <a class="wa" target="_top" href="https://wa.me/33669106864">ou écrire sur WhatsApp</a>
    </div>
    <div class="proof"><b>★★★★★</b> 4,9/5 · 80 avis Google</div>
@@ -93,7 +93,8 @@ h1 span{animation:draw 1.1s cubic-bezier(.2,.7,.2,1) both}h1 span+span{animation
   </div>
   <div class="stage" id="stage">
    <div class="frame" id="frame">
-    <video id="vid" muted loop playsinline autoplay preload="auto" poster="cours_reel_fond_poster.jpg" src="cours_reel_fond.mp4" aria-label="Extraits d'un vrai cours au club : projections en kimono"></video>
+    <video id="vid" muted loop playsinline autoplay preload="metadata" poster="cours_reel_fond_poster.jpg" src="cours_reel_fond.mp4" aria-label="Extraits d'un vrai cours au club : projections en kimono"></video>
+    <button id="motion" class="motion" type="button" aria-label="Mettre en pause la vidéo et le bandeau">Pause</button>
    </div>
   </div>
  </div>
@@ -108,11 +109,12 @@ const w='JIU JITSU BRÉSILIEN<i>·</i>GRAPPLING<i>·</i>GI<i>·</i>NO-GI<i>·</i
 document.getElementById('marq').innerHTML=('<span>'+w+'</span>').repeat(4);
 const mq=document.querySelector('.marq');new ResizeObserver(()=>document.documentElement.style.setProperty('--mq',mq.offsetHeight+'px')).observe(mq);
 const v=document.getElementById('vid');
-if(calm){v.removeAttribute('autoplay');v.pause()}else v.play().catch(()=>{});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)v.pause();else if(!calm)v.play().catch(()=>{})});
+const motion=document.getElementById('motion');let paused=calm;
+function syncMotion(){motion.textContent=paused?'Lecture':'Pause';motion.setAttribute('aria-label',paused?'Lire la vidéo':'Mettre en pause la vidéo et le bandeau');document.body.classList.toggle('motion-paused',paused);if(paused||document.hidden){v.pause();document.getElementById('frame').style.transform='';}else v.play().catch(()=>{paused=true;motion.textContent='Lecture';motion.setAttribute('aria-label','Lire la vidéo');document.body.classList.add('motion-paused')})}
+if(calm)v.removeAttribute('autoplay');syncMotion();motion.addEventListener('click',()=>{paused=!paused;syncMotion()});document.addEventListener('visibilitychange',syncMotion);
 const hero=document.getElementById('top'),fr=document.getElementById('frame');
 if(!calm&&matchMedia('(hover:hover)').matches){
- hero.addEventListener('pointermove',e=>{if(innerWidth<=760)return;const b=hero.getBoundingClientRect();const x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;fr.style.transform='rotateY('+(-x*10)+'deg) rotateX('+(y*6)+'deg)'});
+ hero.addEventListener('pointermove',e=>{if(innerWidth<=760||paused)return;const b=hero.getBoundingClientRect();const x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;fr.style.transform='rotateY('+(-x*10)+'deg) rotateX('+(y*6)+'deg)'});
  hero.addEventListener('pointerleave',()=>{fr.style.transform=''});
 }
 }
