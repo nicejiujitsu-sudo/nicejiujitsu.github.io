@@ -1,0 +1,97 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"></head><body><title>Planning Nice Jiu Jitsu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--card:#15151a;--ink:#f3eee4;--mut:#b9b2a6;--line:rgba(243,238,228,.12);--red:#9c000b;--gold:#c9a227;--ok:#d9c27a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif;padding:clamp(18px,3vw,36px) max(4vw,14px)}
+a{color:inherit}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:18px}
+h2{font:400 clamp(30px,4.2vw,52px)/.95 Anton,Impact,sans-serif;letter-spacing:.01em;margin:0}
+h2 small{display:block;font:500 14px/1.4 Poppins,sans-serif;color:var(--mut);letter-spacing:0;margin-top:8px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:600 14px Poppins,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
+.filters button[aria-pressed=true]{background:var(--ink);color:#0b0b0c;border-color:var(--ink)}
+.filters button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.c{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;transition:opacity .2s,transform .2s}
+.c[hidden]{display:none}
+.c.today{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.day{font:400 26px/1 Anton,Impact,sans-serif;letter-spacing:.02em}
+.time{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.b{font-size:12px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:999px;border:1px solid var(--line)}
+.b.trial{background:var(--red);border-color:var(--red);color:#fff}
+.b.mem{color:var(--mut)}
+.b.now{background:var(--ink);color:#0b0b0c;border-color:var(--ink)}
+.disc{font-weight:700;font-size:14px}
+.place{color:var(--mut);font-size:13.5px;line-height:1.45}
+.place b{color:var(--ink);font-weight:600}
+.note{font-size:13px;color:var(--ok)}
+.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 16px;padding-top:6px;border-top:1px solid var(--line)}
+.links a{font-size:13.5px;font-weight:600;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.links a.go{color:#ff5a63}
+.links a:hover{text-decoration:underline}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.foot p{margin:0;color:var(--mut);font-size:14px;max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(156,0,11,.4)}
+.empty{color:var(--mut);padding:20px 0}
+@media (max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.btn{width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="head">
+ <h2>PLANNING 2026–2027<small>7 jours sur 7 · 3 salles à Nice · Essai gratuit du mardi au vendredi</small></h2>
+ <div class="filters" role="group" aria-label="Filtrer le planning">
+  <button type="button" data-f="all" aria-pressed="true">Tous</button>
+  <button type="button" data-f="essai" aria-pressed="false">Essai possible</button>
+  <button type="button" data-f="gi" aria-pressed="false">Gi</button>
+  <button type="button" data-f="nogi" aria-pressed="false">No-Gi</button>
+  <button type="button" data-f="open" aria-pressed="false">Open Mat</button>
+ </div>
+</div>
+<div class="grid" id="grid"></div>
+<p class="empty" id="empty" hidden>Aucun cours pour ce filtre.</p>
+<div class="foot">
+ <p>Cours d'essai gratuits du mardi au vendredi, dès 12/13 ans. Sans kimono, privilégiez le No-Gi du mercredi ou du vendredi. Gi : kimono prêté selon disponibilité.</p>
+ <a class="btn" target="_top" href="https://www.nicejiujitsu.fr/page/4082224-">Réserver mon essai gratuit →</a>
+</div>
+
+<script>
+{
+const S={
+ lp:{n:'Las Planas',a:'École Jean-François Knecht, 1 rue Jean-Henri Fabre, 06100 Nice',q:'1 rue Jean-Henri Fabre, 06100 Nice'},
+ pl:{n:'Collège Port Lympia',a:'31 boulevard Stalingrad, 06300 Nice',q:'31 boulevard Stalingrad, 06300 Nice'},
+ al:{n:'Arts et Loisirs 06',a:'16 avenue Notre-Dame, 06000 Nice',q:'16 avenue Notre-Dame, 06000 Nice'}
+};
+// Données recopiées de la page Planning officielle (vérifiée le 16/12/2026)
+const C=[
+ {d:'LUNDI',j:1,t:'19h00–20h30',k:'nogi',disc:'No-Gi · sans kimono',s:'lp',trial:false},
+ {d:'MARDI',j:2,t:'19h30–21h00',k:'gi',disc:'Gi · avec kimono',s:'pl',trial:true,note:'Rendez-vous à 19h15 devant le portail.'},
+ {d:'MERCREDI',j:3,t:'19h30–21h00',k:'nogi',disc:'No-Gi · sans kimono',s:'al',trial:true},
+ {d:'JEUDI',j:4,t:'19h30–21h00',k:'gi',disc:'Gi · avec kimono',s:'lp',trial:true},
+ {d:'VENDREDI',j:5,t:'19h30–21h00',k:'nogi',disc:'No-Gi · sans kimono',s:'al',trial:true},
+ {d:'SAMEDI',j:6,t:'18h00–19h30',k:'gi',disc:'Gi · avec kimono',s:'lp',trial:false},
+ {d:'DIMANCHE',j:0,t:'18h00–19h30',k:'open',disc:'Open Mat · Gi / No-Gi',s:'lp',trial:false}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const route=q=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q);
+const today=new Date().getDay();
+const grid=document.getElementById('grid');
+grid.innerHTML=C.map(c=>{const s=S[c.s];const isT=c.j===today;
+ return '<article class="c'+(isT?' today':'')+'" data-k="'+c.k+'" data-trial="'+(c.trial?1:0)+'">'+
+ '<div class="top"><span class="day">'+esc(c.d)+'</span><span class="time">'+esc(c.t)+'</span></div>'+
+ '<div class="badges">'+(isT?'<span class="b now">Aujourd\'hui</span>':'')+(c.trial?'<span class="b trial">ESSAI POSSIBLE</span>':'<span class="b mem">ADHÉRENTS</span>')+'</div>'+
+ '<div class="disc">'+esc(c.disc)+'</div>'+
+ '<div class="place"><b>'+esc(s.n)+'</b><br>'+esc(s.a)+'</div>'+
+ (c.note?'<div class="note">'+esc(c.note)+'</div>':'')+(!c.trial?'<div class="place">Réservé aux adhérents, selon les conditions du club.</div>':'')+
+ '<div class="links">'+(c.trial?'<a class="go" target="_top" href="https://www.nicejiujitsu.fr/page/4082224-">Essai du '+esc(c.d.toLowerCase())+' →</a>':'')+'<a target="_top" href="'+route(s.q)+'">Itinéraire →</a></div></article>'}).join('');
+const cards=[...grid.children],btns=[...document.querySelectorAll('.filters button')],empty=document.getElementById('empty');
+function apply(f){let n=0;for(const c of cards){const show=f==='all'||(f==='essai'?c.dataset.trial==='1':c.dataset.k===f);c.hidden=!show;if(show)n++}empty.hidden=n>0;btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)))}
+btns.forEach(b=>b.addEventListener('click',()=>apply(b.dataset.f)));
+apply('all');
+}
+</script>
+</body></html>
