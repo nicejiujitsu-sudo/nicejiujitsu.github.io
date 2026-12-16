@@ -14,7 +14,12 @@ h2 small{display:block;font:500 14px/1.4 Poppins,sans-serif;color:var(--mut);let
 .filters button{font:600 14px Poppins,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
 .filters button[aria-pressed=true]{background:var(--ink);color:#0b0b0c;border-color:var(--ink)}
 .filters button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:#444 transparent}
+.grid>.c{flex:0 0 clamp(250px,26%,300px);scroll-snap-align:start}
+.nav{display:flex;gap:8px}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 18px Poppins,sans-serif;cursor:pointer}
+.nav button:hover{background:var(--ink);color:#0b0b0c}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .c{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;transition:opacity .2s,transform .2s}
 .c[hidden]{display:none}
 .c.today{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
@@ -38,19 +43,20 @@ h2 small{display:block;font:500 14px/1.4 Poppins,sans-serif;color:var(--mut);let
 .foot p{margin:0;color:var(--mut);font-size:14px;max-width:60ch}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(156,0,11,.4)}
 .empty{color:var(--mut);padding:20px 0}
-@media (max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.btn{width:100%}}
+@media (max-width:520px){.grid>.c{flex-basis:82%}.btn{width:100%}.nav{display:none}.foot p{display:none}.foot{margin-top:10px}h2 small{font-size:13px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
 <div class="head">
  <h2>PLANNING 2026–2027<small>7 jours sur 7 · 3 salles à Nice · Essai gratuit du mardi au vendredi</small></h2>
- <div class="filters" role="group" aria-label="Filtrer le planning">
+ <div class="tools"><div class="filters" role="group" aria-label="Filtrer le planning">
   <button type="button" data-f="all" aria-pressed="true">Tous</button>
   <button type="button" data-f="essai" aria-pressed="false">Essai possible</button>
   <button type="button" data-f="gi" aria-pressed="false">Gi</button>
   <button type="button" data-f="nogi" aria-pressed="false">No-Gi</button>
   <button type="button" data-f="open" aria-pressed="false">Open Mat</button>
  </div>
+ <div class="nav"><button type="button" id="pv" aria-label="Créneaux précédents">←</button><button type="button" id="nx" aria-label="Créneaux suivants">→</button></div></div>
 </div>
 <div class="grid" id="grid"></div>
 <p class="empty" id="empty" hidden>Aucun cours pour ce filtre.</p>
@@ -89,9 +95,13 @@ grid.innerHTML=C.map(c=>{const s=S[c.s];const isT=c.j===today;
  (c.note?'<div class="note">'+esc(c.note)+'</div>':'')+(!c.trial?'<div class="place">Réservé aux adhérents, selon les conditions du club.</div>':'')+
  '<div class="links">'+(c.trial?'<a class="go" target="_top" href="https://www.nicejiujitsu.fr/page/4082224-">Essai du '+esc(c.d.toLowerCase())+' →</a>':'')+'<a target="_top" href="'+route(s.q)+'">Itinéraire →</a></div></article>'}).join('');
 const cards=[...grid.children],btns=[...document.querySelectorAll('.filters button')],empty=document.getElementById('empty');
-function apply(f){let n=0;for(const c of cards){const show=f==='all'||(f==='essai'?c.dataset.trial==='1':c.dataset.k===f);c.hidden=!show;if(show)n++}empty.hidden=n>0;btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)))}
+function apply(f){grid.scrollLeft=0;let n=0;for(const c of cards){const show=f==='all'||(f==='essai'?c.dataset.trial==='1':c.dataset.k===f);c.hidden=!show;if(show)n++}empty.hidden=n>0;btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)))}
 btns.forEach(b=>b.addEventListener('click',()=>apply(b.dataset.f)));
 apply('all');
+const step=()=>{const c=cards.find(c=>!c.hidden);return c?c.offsetWidth+12:280};
+document.getElementById('pv').onclick=()=>grid.scrollBy({left:-step(),behavior:'smooth'});
+document.getElementById('nx').onclick=()=>grid.scrollBy({left:step(),behavior:'smooth'});
+const td=cards.find(c=>c.classList.contains('today'));if(td)grid.scrollLeft=td.offsetLeft-grid.offsetLeft;
 }
 </script>
 </body></html>
