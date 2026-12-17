@@ -1,0 +1,42 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Nice Jiu Jitsu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--ink:#f3eee4;--mut:#c9c2b6;--red:#ed3642;--tk:38px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.45 Poppins,system-ui,sans-serif}
+.h{position:relative;height:calc(100% - var(--tk));display:flex;flex-direction:column;justify-content:center;padding:0 max(5vw,18px);isolation:isolate;overflow:hidden}
+.h::before{content:"";position:absolute;inset:-30px;z-index:-2;background:url("cours_reel_fond_poster.jpg") center 40%/cover;filter:blur(18px) brightness(.32) saturate(.5);transform:scale(1.08)}
+.h::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(90% 120% at 85% 50%,rgba(156,0,11,.28),transparent 60%),linear-gradient(90deg,rgba(11,11,12,.9),rgba(11,11,12,.5))}
+.k{font:clamp(13px,1.3vw,16px)/1 Anton,Impact,sans-serif;letter-spacing:.18em;display:flex;align-items:center;gap:.7em;margin:0 0 12px}
+.k i{width:30px;height:2px;background:#9c000b}
+h1,.t{font:400 clamp(34px,6vw,76px)/1 Anton,Impact,sans-serif;margin:0;text-transform:uppercase;letter-spacing:.005em}
+.t b{color:var(--red);font-weight:400}
+.s{margin:12px 0 0;color:var(--mut);font-size:clamp(13px,1.2vw,16px);max-width:60ch}
+.t,.s,.k{animation:in .8s cubic-bezier(.2,.8,.2,1) both}.t{animation-delay:.1s}.s{animation-delay:.2s}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.marq{height:var(--tk);overflow:hidden;background:#0b0b0c;border-top:1px solid rgba(243,238,228,.14);white-space:nowrap;display:flex;align-items:center}
+.marq div{display:inline-flex;animation:slide 32s linear infinite}
+.marq span{flex:none;font:clamp(14px,1.5vw,19px)/1 Anton,Impact,sans-serif;letter-spacing:.06em}
+.marq i{font-style:normal;color:var(--red);padding:0 .8em}
+.marq:hover div{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(max-width:600px){:root{--tk:32px}.k{margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<header class="h"><div class="k"><i></i><span id="k">NICE JIU JITSU</span></div><div class="t" id="t" role="heading" aria-level="2"></div><p class="s" id="s"></p></header>
+<div class="marq" aria-hidden="true"><div id="m"></div></div>
+<script>
+{
+const q=new URLSearchParams(location.search);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Titre : la partie entre crochets [ ] s'affiche en rouge.
+const t=q.get('t')||'Nice Jiu Jitsu';
+document.getElementById('t').innerHTML=esc(t).replace(/\[(.+?)\]/g,'<b>$1</b>');
+const s=q.get('s');if(s)document.getElementById('s').textContent=s;else document.getElementById('s').remove();
+const k=q.get('k');if(k)document.getElementById('k').textContent=k;
+const w='JIU JITSU BRÉSILIEN<i>·</i>GRAPPLING<i>·</i>GI<i>·</i>NO-GI<i>·</i>OPEN MAT DU DIMANCHE<i>·</i>COURS D\'ESSAI OFFERT<i>·</i>';
+document.getElementById('m').innerHTML=('<span>'+w+'</span>').repeat(4);
+}
+</script>
+</body></html>
