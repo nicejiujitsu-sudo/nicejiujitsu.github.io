@@ -103,7 +103,7 @@ h1 span:last-child{padding-top:.13em}
    <div class="mark"><i></i>NICE JIU JITSU</div>
    <h1 aria-label="Jiu Jitsu Brésilien et Grappling à Nice"><span>JIU JITSU BRÉSILIEN</span><span class="r">&amp; GRAPPLING</span><span>À NICE</span></h1>
    <p class="intro">Vous débutez sans kimono ? Essayez le No-Gi le mercredi ou le vendredi à Notre-Dame.</p>
-   <p class="when">Essai gratuit du mardi au vendredi<br>Début du cours à 19h30.</p>
+   <p class="when" id="when">Essai gratuit du mardi au vendredi<br>Début du cours à 19h30.</p>
    <div class="cta">
     <a class="btn" target="_top" href="https://www.nicejiujitsu.fr/page/4082224-cours-d-essai-gratuit">Réserver mon essai gratuit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <a class="wa" target="_top" href="https://wa.me/33669106864?text=Bonjour%2C%20je%20souhaite%20faire%20un%20cours%20d%E2%80%99essai%20gratuit.%20Nom%2C%20pr%C3%A9nom%20et%20jour%20souhait%C3%A9%20%3A%20">Écrire sur WhatsApp</a>
@@ -137,6 +137,7 @@ function fitTitle(){
 }
 fitTitle();document.fonts.ready.then(fitTitle);window.addEventListener('resize',fitTitle);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+{const d=new Date(),k=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();if(k>=20261217&&k<=20270103){const w=document.getElementById('when');if(w)w.innerHTML='Vacances de Noël : pas de cours du 24 décembre au 3 janvier.<br>Reprise le lundi 4 janvier.';}}
 {const w='JIU JITSU BRÉSILIEN<i>·</i>GRAPPLING<i>·</i>GI<i>·</i>NO-GI<i>·</i>OPEN MAT DU DIMANCHE<i>·</i>COURS D\'ESSAI OFFERT<i>·</i>';document.getElementById('marq').innerHTML=('<span>'+w+'</span>').repeat(4);}
 const v=document.getElementById('vid');
 const motion=document.getElementById('motion');let paused=calm;
