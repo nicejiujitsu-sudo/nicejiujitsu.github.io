@@ -21,7 +21,12 @@ h1,.t{font:400 clamp(34px,6vw,76px)/1 Anton,Impact,sans-serif;margin:0;text-tran
 .marq i{font-style:normal;color:var(--red);padding:0 .8em}
 .marq:hover div{animation-play-state:paused}
 @keyframes slide{to{transform:translateX(-50%)}}
-@media(max-width:600px){:root{--tk:32px}.k{margin-bottom:8px}}
+.bare .h{align-items:center;text-align:center}
+.bare .k{font-size:clamp(22px,3vw,34px);letter-spacing:.22em;margin:0}
+.bare .k i{width:44px}
+.bare .k::after{content:"";width:44px;height:2px;background:#9c000b}
+.bare .s{margin-top:14px;font-size:clamp(14px,1.3vw,17px)}
+@media(max-width:600px){:root{--tk:32px}.k{margin-bottom:8px}.bare .k{margin:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <header class="h"><div class="k"><i></i><span id="k">NICE JIU JITSU</span></div><div class="t" id="t" role="heading" aria-level="2"></div><p class="s" id="s"></p></header>
@@ -31,8 +36,11 @@ h1,.t{font:400 clamp(34px,6vw,76px)/1 Anton,Impact,sans-serif;margin:0;text-tran
 const q=new URLSearchParams(location.search);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Titre : la partie entre crochets [ ] s'affiche en rouge.
+// 17/12 : le grand titre est masqué par défaut (le vrai titre est celui de la page, juste dessous).
+// Pour le réafficher sur une page : ajouter &titre=1 à l'adresse du bandeau.
 const t=q.get('t')||'Nice Jiu Jitsu';
-document.getElementById('t').innerHTML=esc(t).replace(/\[(.+?)\]/g,'<b>$1</b>');
+if(q.get('titre')==='1'){document.getElementById('t').innerHTML=esc(t).replace(/\[(.+?)\]/g,'<b>$1</b>');}
+else{document.getElementById('t').remove();document.body.classList.add('bare');}
 const s=q.get('s');if(s)document.getElementById('s').textContent=s;else document.getElementById('s').remove();
 const k=q.get('k');if(k)document.getElementById('k').textContent=k;
 const w='JIU JITSU BRÉSILIEN<i>·</i>GRAPPLING<i>·</i>GI<i>·</i>NO-GI<i>·</i>OPEN MAT DU DIMANCHE<i>·</i>COURS D\'ESSAI OFFERT<i>·</i>';
