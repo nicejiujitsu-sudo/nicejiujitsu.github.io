@@ -7,7 +7,7 @@
 html,body{height:100%;margin:0;overflow:hidden;background:var(--bg)}
 body{color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif}
 a{color:inherit}
-.hero{position:relative;height:calc(100% - var(--mq,54px));overflow:hidden;isolation:isolate}
+.hero{position:relative;height:calc(100% - var(--mq,54px) - var(--tk,40px));overflow:hidden;isolation:isolate}
 .amb{position:absolute;inset:-40px;z-index:-3;background:url("cours_reel_fond_poster.jpg") center/cover;filter:blur(28px) brightness(.35) saturate(.6);transform:scale(1.1)}
 .shade{position:absolute;inset:0;z-index:-2;background:radial-gradient(120% 90% at 75% 50%,rgba(156,0,11,.22),transparent 60%),linear-gradient(90deg,rgba(11,11,12,.92),rgba(11,11,12,.55) 55%,rgba(11,11,12,.75))}
 .grain{position:absolute;inset:0;pointer-events:none;opacity:.12;z-index:5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
@@ -40,7 +40,14 @@ h1 span{animation:draw 1.1s cubic-bezier(.2,.7,.2,1) both}h1 span+span{animation
 @keyframes draw{from{clip-path:inset(-30% 100% -15% 0)}to{clip-path:inset(-30% 0 -15% 0)}}
 @keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 /* Accès permanents */
-:root{--mq:62px;--bg:#121517}
+:root{--mq:62px;--tk:40px;--bg:#121517}
+/* bandeau défilant (remis à la demande de Karim) */
+.marq{height:var(--tk);overflow:hidden;background:#0b0b0c;color:var(--ink);white-space:nowrap;display:flex;align-items:center;border-top:1px solid rgba(243,238,228,.14)}
+.marq div{display:inline-flex;animation:slide 32s linear infinite}
+.marq span{flex:none;font:clamp(15px,1.6vw,20px)/1 Anton,Impact,sans-serif;letter-spacing:.06em}
+.marq i{font-style:normal;color:#ed3642;padding:0 .8em}
+.marq:hover div,body.motion-paused .marq div{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
 .quick{display:grid;grid-template-columns:repeat(3,1fr);height:var(--mq);background:var(--ink);color:#121517}
 .quick a{display:flex;align-items:center;justify-content:center;gap:12px;padding:0 6px;font-size:clamp(14px,1.5vw,17px);font-weight:700;text-decoration:none}
 .quick a+a{border-left:1px solid #12151730}
@@ -59,7 +66,7 @@ h1 span:last-child{padding-top:.13em}
 .btn{padding:0 22px;box-shadow:none}
 .frame{max-width:100%}
 @media(max-width:760px){
- :root{--mq:54px}
+ :root{--mq:54px;--tk:34px}
  .amb{display:none}
  .wrap{display:block;position:relative;padding:0}
  .stage{position:absolute;inset:0;perspective:none}
@@ -113,6 +120,7 @@ h1 span:last-child{padding-top:.13em}
  </div>
  <div class="grain"></div>
 </header>
+<div class="marq" aria-label="Jiu Jitsu Brésilien, Grappling, Gi, No-Gi, Open Mat du dimanche, cours d'essai offert"><div id="marq" aria-hidden="true"></div></div>
 <nav class="quick" aria-label="Informations pratiques">
  <a target="_top" href="https://www.nicejiujitsu.fr/page/2426823-horaires-des-cours">Planning</a>
  <a target="_top" href="https://www.nicejiujitsu.fr/page/2426826-salles-de-jjb-et-grappling-a-nice">Nos 3 salles</a>
@@ -129,6 +137,7 @@ function fitTitle(){
 }
 fitTitle();document.fonts.ready.then(fitTitle);window.addEventListener('resize',fitTitle);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+{const w='JIU JITSU BRÉSILIEN<i>·</i>GRAPPLING<i>·</i>GI<i>·</i>NO-GI<i>·</i>OPEN MAT DU DIMANCHE<i>·</i>COURS D\'ESSAI OFFERT<i>·</i>';document.getElementById('marq').innerHTML=('<span>'+w+'</span>').repeat(4);}
 const v=document.getElementById('vid');
 const motion=document.getElementById('motion');let paused=calm;
 function syncMotion(){motion.textContent=paused?'Lecture':'Pause';motion.setAttribute('aria-label',paused?'Lire la vidéo':'Mettre en pause la vidéo');document.body.classList.toggle('motion-paused',paused);if(paused||document.hidden){v.pause();document.getElementById('frame').style.transform='';}else v.play().catch(()=>{paused=true;motion.textContent='Lecture';motion.setAttribute('aria-label','Lire la vidéo');document.body.classList.add('motion-paused')})}
