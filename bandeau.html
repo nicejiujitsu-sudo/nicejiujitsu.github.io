@@ -93,6 +93,9 @@ h1 span:last-child{padding-top:.13em}
 @media(max-height:540px){.proof,.mark{display:none}h1{font-size:min(9vw,9vh)}.copy .when{margin-bottom:8px}}
 @media(max-height:430px){.copy{padding-bottom:4px}.cta{flex-direction:row;align-items:center;gap:4px 12px}.btn{min-height:44px;font-size:14px;padding:0 10px}.wa{font-size:13px}.motion{top:5px;right:5px}h1{font-size:min(7vw,7.8vh);margin-bottom:6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* mobile : bouton d'essai puis annonce, au-dessus du bandeau de cookies */
+@media(max-width:520px) and (min-height:600px){.copy{top:66px;display:flex;flex-direction:column}.cta{display:contents}.btn{order:1;margin-bottom:10px}.copy .when{order:2;margin-bottom:20px}.copy .intro{order:3;margin-bottom:auto}.wa{order:4}.proof{order:5}}
+@media(max-width:380px) and (min-height:600px){.copy{top:58px}h1{margin-bottom:8px}.btn{margin-bottom:6px}.copy .when{font-size:13px;line-height:1.4}}
 </style>
 
 <header class="hero" id="top">
